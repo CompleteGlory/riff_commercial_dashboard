@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'core/di/dependency_injection.dart';
 import 'core/networks/dio_factory.dart';
+import 'core/theme/riff_theme.dart';
 import 'features/auth/logic/cubit/auth_cubit.dart';
 import 'features/auth/ui/login/login_screen.dart';
 import 'features/dashboard/ui/dashboard_screen.dart';
@@ -38,14 +39,9 @@ class _CommercialAppState extends State<CommercialApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Riff Commercial',
+      title: 'Riff Ads',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.black),
-        useMaterial3: true,
-        fontFamily: 'Roboto',
-        appBarTheme: const AppBarTheme(elevation: 0),
-      ),
+      theme: riffTheme(),
       home: FutureBuilder<bool>(
         future: _authCheck,
         builder: (context, snap) {
@@ -54,9 +50,7 @@ class _CommercialAppState extends State<CommercialApp> {
               body: Center(child: CircularProgressIndicator()),
             );
           }
-          if (snap.data == true) {
-            return const DashboardScreen();
-          }
+          if (snap.data == true) return const DashboardScreen();
           return BlocProvider(
             create: (_) => getIt<AuthCubit>(),
             child: const LoginScreen(),

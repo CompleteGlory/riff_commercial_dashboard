@@ -15,7 +15,7 @@ migration:
     - platform: root
       create_revision: 1d5ce4c57438939720dce5973253e51805ff2353
       base_revision: 1d5ce4c57438939720dce5973253e51805ff2353
-    - platform: web
+    - platform: macos
       create_revision: 1d5ce4c57438939720dce5973253e51805ff2353
       base_revision: 1d5ce4c57438939720dce5973253e51805ff2353
 

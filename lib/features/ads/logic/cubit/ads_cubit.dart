@@ -16,11 +16,11 @@ class AdsCubit extends Cubit<AdsState> {
     } catch (e) { emit(AdsFailure(e.toString())); }
   }
 
-  Future<bool> createAd({String? caption, List<XFile> files = const []}) async {
+  Future<bool> createAd({String? caption, String? link, List<XFile> files = const []}) async {
     final prev = state;
     emit(const AdsCreating());
     try {
-      final ad = await _repo.createAd(caption: caption, files: files);
+      final ad = await _repo.createAd(caption: caption, link: link, files: files);
       final existing = prev is AdsSuccess ? [...prev.ads, ad] : [ad];
       emit(AdsSuccess(existing));
       return true;

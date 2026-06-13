@@ -1,5 +1,8 @@
 class ApiConstants {
-  static const String baseUrl = "http://192.168.1.8:3000";
+  static const String baseUrl = String.fromEnvironment(
+    'BASE_URL',
+    defaultValue: 'http://192.168.1.165:3000',
+  );
 
   static const String signUp        = "/api/commercial/auth/sign-up";
   static const String logIn         = "/api/commercial/auth/log-in";

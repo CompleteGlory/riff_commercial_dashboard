@@ -14,10 +14,13 @@ class AdsRepo {
         .toList();
   }
 
-  Future<Ad> createAd({String? caption, List<XFile> files = const []}) async {
+  Future<Ad> createAd({String? caption, String? link, List<XFile> files = const []}) async {
     final formData = FormData();
     if (caption != null && caption.isNotEmpty) {
       formData.fields.add(MapEntry('caption', caption));
+    }
+    if (link != null && link.isNotEmpty) {
+      formData.fields.add(MapEntry('link', link));
     }
     for (final file in files) {
       final bytes = await file.readAsBytes();

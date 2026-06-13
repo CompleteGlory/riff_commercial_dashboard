@@ -21,6 +21,8 @@ dependencies:
   cached_network_image: ^3.4.1
   fl_chart: ^0.69.0
   google_fonts: ^6.3.2
+  flutter_svg: ^2.0.10+1
+  timeago: ^3.7.0
 
 dev_dependencies:
   flutter_test:
@@ -31,3 +33,13 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  fonts:
+    - family: GeneralSans
+      fonts:
+        - asset: assets/fonts/GeneralSans-Medium.otf
+          weight: 500
+
+  assets:
+    - assets/images/
+    - assets/svgs/
