@@ -1,0 +1,33 @@
+name: riff_commercial_dashboard
+description: "Riff Commercial Dashboard — store manager ad management."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_bloc: ^9.1.1
+  get_it: ^8.2.0
+  json_annotation: ^4.9.0
+  dio: ^5.9.0
+  pretty_dio_logger: ^1.4.0
+  shared_preferences: ^2.5.3
+  image_picker: ^1.2.2
+  video_player: ^2.9.2
+  cached_network_image: ^3.4.1
+  fl_chart: ^0.69.0
+  google_fonts: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  build_runner: ^2.10.1
+  json_serializable: ^6.11.1
+
+flutter:
+  uses-material-design: true
